@@ -2,6 +2,7 @@ package ru.itis.inf601.lab1_12.linkedlist;
 
 public class Main {
     static void main() {
+
         Node node1 = new Node(1);
 
         Node node2 = new Node(2);
