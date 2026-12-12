@@ -3,6 +3,8 @@ package ru.itis.inf601.lab1_14;
 public class MapImpl implements IMap {
     private Node first;
     private int size;
+
+    @Override
     public void put(int key, String value) {
         Node current = first;
         Node last = null;
