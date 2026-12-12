@@ -1,0 +1,10 @@
+package ru.itis.inf601.lab1_14;
+
+public interface IMap {
+    void put(int key, String value);
+    String get(int key);
+    int size();
+    String remove(int key);
+    int[] keys();
+    String[] values();
+}
