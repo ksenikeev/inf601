@@ -20,11 +20,24 @@ public class MapImpl implements IMap {
         size++;
     }
 
-    public String get(int key) {
-        return null;
+    @Override
+    public String get (int key) throws EmptyMapException, KeyNotFoundException {
+        if (size == 0) {
+            throw new EmptyMapException("Операция невозможна, список пуст.");
+        }
+        Node current = first;
+        while (current != null) {
+            if (current.getPair().getKey() == key) {
+                return current.getPair().getValue();
+            }
+            current = current.getNext();
+        }
+        throw new KeyNotFoundException("Ключ не найден.");
     }
+
+    @Override
     public int size() {
-        return 0;
+        return size;
     }
     public String remove(int key) {
         return null;
