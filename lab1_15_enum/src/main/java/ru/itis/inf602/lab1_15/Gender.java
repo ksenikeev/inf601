@@ -1,18 +1,29 @@
 package ru.itis.inf602.lab1_15;
 
 public enum Gender {
-    Male, // Экземпляр Gender
-    Female; // Экземпляр Gender
+    Male("Мужской"),
+    Female("Женский");
 
-    public String value() {
-        if (this.equals(Gender.Male)) {
-            return "Мужской";
-        } else {
-            return "Женский";
-        }
+    private String name;
+
+    Gender(String name) {
+        this.name = name;
+    }
+
+    public Character shortName() {
+        return switch (this) {
+            case Gender.Male -> 'М';
+            case Gender.Female -> 'Ж';
+        };
+    }
+
+    public String toString() {
+        return switch (this) {
+            case Gender.Male -> "Мужской";
+            case Gender.Female -> "Женский";
+        };
     }
 }
-
 
 /*
 public class Gender {
@@ -20,5 +31,3 @@ public class Gender {
     public static Gender Female = new Gender();
 }
 */
-
-
